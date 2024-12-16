@@ -23,7 +23,7 @@ https://github.com/toniebox-reverse-engineering/teddycloud/blob/master/src/esp32
 At the time of writing there are numerous shortcomings:
 - Patching of hostname is done very dangerously by search&replace and not by fixing actual addresses
 - Because it uses search&replace, the new hostname must be short; this makes it impossible to use any of my domains as they are too long (you might be able to get a CNAME elsewhere though)
-- If tonie were to introduce new hostnames, then the patch might not prevent the box from phoning home (there's at least one unpatched hostname still in the box, even after patching: fcs.tbs.toys which is probably the factory server)
+- If tonie were to introduce new hostnames, then the patch might not prevent the box from phoning home (there's at least one unpatched hostname still in the box, even after patching: fcs.tbs.toys which is probably the factory server and it currently resolves to private IP 10.222.0.3)
 - It's not possible to patch the port of the HTTPS connection, so if you have a single public IP, it's impossible to host a standard webserver and teddycloud publicly at the same time (although you might be able to hand out the teddycloud cert only, if you detect the client in the TLS handshake.. which may or may not be possible)
 - It's not possible to remove the SLIX check
 
