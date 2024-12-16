@@ -1,8 +1,35 @@
 Some notes for my adventures with the Toniebox.
 
-## ESP32 based box
+## Teddycloud
 
-### Toniebox emulation using QEMU
+### Interesting bits
+
+RTNL logging IDs etc.
+
+- https://github.com/toniebox-reverse-engineering/teddycloud/blob/master/src/handler_rtnl.c
+- https://github.com/toniebox-reverse-engineering/teddycloud/blob/master/include/handler_rtnl.h
+
+#### Patches
+
+##### CC3200 based box
+
+"The patches are done on the fly by the bootloader"
+https://tonies-wiki.revvox.de/docs/custom-firmware/cc3200/hackieboxng-bl/ofw-patches/
+
+##### ESP32 based box
+
+https://github.com/toniebox-reverse-engineering/teddycloud/blob/master/src/esp32.c
+
+At the time of writing there are numerous shortcomings:
+- Patching of hostname is done very dangerously by search&replace and not by fixing actual addresses
+- Because it uses search&replace, the new hostname must be short; this makes it impossible to use any of my domains as they are too long (you might be able to get a CNAME elsewhere though)
+- If tonie were to introduce new hostnames, then the patch might not prevent the box from phoning home (there's at least one unpatched hostname still in the box, even after patching: fcs.tbs.toys which is probably the factory server)
+- It's not possible to patch the port of the HTTPS connection, so if you have a single public IP, it's impossible to host a standard webserver and teddycloud publicly at the same time (although you might be able to hand out the teddycloud cert only, if you detect the client in the TLS handshake.. which may or may not be possible)
+- It's not possible to remove the SLIX check
+
+## Toniebox emulation using QEMU
+
+#### ESP32 based box
 
 Documenting the state of the xtensa QEMU and some of my changes:
 
@@ -12,18 +39,20 @@ Documenting the state of the xtensa QEMU and some of my changes:
 - libgcrypt scanned by config-tool instead of pkg-config which caused trouble on arch linux
 
 
-### Firmware analysis
+## Firmware analysis
+
+#### ESP32 based box
 
 My box was last OTA updated in early December 2024.
 
-#### Tools
+##### Tools
 
 - I use a patched version of https://github.com/tenable/esp32_image_parser
     - You need to use 0x9000 as partition table
     - The ELF stuff struggled, so I removed a lot of the "smarts" in the sections parser
 - Ghidra has okish esp32 support
 
-#### Interesting bits
+##### Interesting bits
 
 These are some locations in my ota_2 partition (take with a grain of salt):
 
