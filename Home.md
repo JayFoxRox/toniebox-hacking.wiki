@@ -62,17 +62,17 @@ Unused (all-(xFF)
 
 Likely the factory version
 
-At 0x30: v5.233.0
-At 0x50: toniebox-esp32-pd
-At 0x90: v5.0.1-dirty
+- At 0x30: v5.233.0
+- At 0x50: toniebox-esp32-pd
+- At 0x90: v5.0.1-dirty
 
 ###### ota_2
 
 Likely the cloud updated version
 
-At 0x30: v5.233.0
-At 0x50: toniebox-esp32-eu
-At 0x90: v5.0.1-dirty
+- At 0x30: v5.233.0
+- At 0x50: toniebox-esp32-eu
+- At 0x90: v5.0.1-dirty
 
 These are some locations in my partition (take with a grain of salt):
 
