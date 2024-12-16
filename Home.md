@@ -43,8 +43,6 @@ Documenting the state of the xtensa QEMU and some of my changes:
 
 #### ESP32 based box
 
-My box was last OTA updated in early December 2024.
-
 ##### Tools
 
 - I use a patched version of https://github.com/tenable/esp32_image_parser
@@ -54,7 +52,29 @@ My box was last OTA updated in early December 2024.
 
 ##### Interesting bits
 
-These are some locations in my ota_2 partition (take with a grain of salt):
+My box was last OTA updated in early December 2024.
+
+###### ota_0
+
+Unused (all-(xFF)
+
+###### ota_1
+
+Likely the factory version
+
+At 0x30: v5.233.0
+At 0x50: toniebox-esp32-pd
+At 0x90: v5.0.1-dirty
+
+###### ota_2
+
+Likely the cloud updated version
+
+At 0x30: v5.233.0
+At 0x50: toniebox-esp32-eu
+At 0x90: v5.0.1-dirty
+
+These are some locations in my partition (take with a grain of salt):
 
 ```
         <SYMBOL ADDRESS="42004be4" NAME="0F0F0F0F_DAT_42004be4" NAMESPACE="" TYPE="global" SOURCE_TYPE="USER_DEFINED" PRIMARY="y" />
