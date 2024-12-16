@@ -1,8 +1,28 @@
-Welcome to the toniebox-hacking wiki!
+Some notes for my adventures with the Toniebox.
+
+
+### State of QEMU for Toniebox emulation
+
+Documenting some of my changes:
+
+- Mising I2S
+- gpio not traceable as far as I know (I added printf debugging to mine)
+- SDMMC seemingly missing from esp32s3 (why?!)
+- libgcrypt scanned by config-tool instead of pkg-config which caused trouble on arch linux
+
 
 ### ESP32 fw analysis
 
 My box was last OTA updated in early December 2024.
+
+## Tools
+
+- I use a patched version of https://github.com/tenable/esp32_image_parser
+    - You need to use 0x9000 as partition table
+    - The ELF stuff struggled, so I removed a lot of the "smarts" in the sections parser
+- Ghidra has okish esp32 support
+
+## Interesting bits
 
 These are some locations in my ota_2 partition (take with a grain of salt):
 
