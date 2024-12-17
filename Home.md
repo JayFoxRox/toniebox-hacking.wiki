@@ -50,6 +50,13 @@ Documenting the state of the xtensa QEMU and some of my changes:
     - The ELF stuff struggled, so I removed a lot of the "smarts" in the sections parser
 - Ghidra has okish esp32 support
 
+##### Resources
+
+- https://0x04.net/~mwk/doc/xtensa.pdf
+- https://www.espressif.com/sites/default/files/documentation/esp32-s3_technical_reference_manual_en.pdf
+- https://www.ti.com/de/lit/gpn/trf7962a
+- https://tonies-wiki.revvox.de/docs/wiki/general/protocol-analysis/
+
 ##### Interesting bits
 
 My box was last OTA updated in early December 2024.
