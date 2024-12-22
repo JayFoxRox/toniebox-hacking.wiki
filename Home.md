@@ -166,7 +166,7 @@ These are some locations in my partition (take with a grain of salt):
 ```
 
 
-stack while printing to serial (..maybe..):
+stack while printing `TB_OTA` to serial (..maybe..):
 
 ```
 #0  0x400559e0 in ?? ()
@@ -179,4 +179,34 @@ stack while printing to serial (..maybe..):
 #7  0x4203e2bc in ?? ()
 #8  0x420b36fa in ?? ()
 #9  0x4037d95d in ?? ()
+```
+
+during NVS error:
+
+```
+Thread 2 received signal SIGINT, Interrupt.
+0x40380df5 in ?? ()
+(gdb) bt
+#0  0x40380df5 in ?? ()
+#1  0x40376bbd in ?? ()
+#2  0x40376a14 in ?? ()
+#3  0x4037c0f2 in ?? ()
+#4  0x4203e2bc in ?? ()
+#5  0x420b36fa in ?? ()
+#6  0x4037d95d in ?? ()
+(gdb) info thread 1
+  Id   Target Id                    Frame 
+  1    Thread 1.1 (CPU#0 [running]) 0x40376bba in ?? ()
+(gdb) bt
+#0  0x40380df5 in ?? ()
+#1  0x40376bbd in ?? ()
+#2  0x40376a14 in ?? ()
+#3  0x4037c0f2 in ?? ()
+#4  0x4203e2bc in ?? ()
+#5  0x420b36fa in ?? ()
+#6  0x4037d95d in ?? ()
+(gdb) info threads
+  Id   Target Id                    Frame 
+  1    Thread 1.1 (CPU#0 [running]) 0x40376bba in ?? ()
+* 2    Thread 1.2 (CPU#1 [running]) 0x40380df5 in ?? ()
 ```
