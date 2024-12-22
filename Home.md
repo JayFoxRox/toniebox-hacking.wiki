@@ -210,3 +210,33 @@ Thread 2 received signal SIGINT, Interrupt.
   1    Thread 1.1 (CPU#0 [running]) 0x40376bba in ?? ()
 * 2    Thread 1.2 (CPU#1 [running]) 0x40380df5 in ?? ()
 ```
+
+Execution stops (?) at:
+
+```
+^C
+Thread 2 received signal SIGINT, Interrupt.
+0x4037bd54 in ?? ()
+(gdb) info threads
+  Id   Target Id                    Frame 
+  1    Thread 1.1 (CPU#0 [running]) 0x4037cff5 in ?? ()
+* 2    Thread 1.2 (CPU#1 [running]) 0x4037bd54 in ?? ()
+(gdb) thread 1
+[Switching to thread 1 (Thread 1.1)]
+#0  0x4037cff5 in ?? ()
+(gdb) bt
+#0  0x4037cff5 in ?? ()
+#1  0x40379497 in ?? ()
+#2  0x40379915 in ?? ()
+#3  0x42029962 in ?? ()
+#4  0x4201aecd in ?? ()
+#5  0x420b3124 in ?? ()
+#6  0x4037d95d in ?? ()
+(gdb) thread 2
+[Switching to thread 2 (Thread 1.2)]
+#0  0x4037bd54 in ?? ()
+(gdb) bt
+#0  0x4037bd54 in ?? ()
+#1  0x40375271 in ?? ()
+Backtrace stopped: previous frame identical to this frame (corrupt stack?)
+```
