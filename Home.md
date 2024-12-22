@@ -164,3 +164,19 @@ These are some locations in my partition (take with a grain of salt):
 ```
         <COMMENT ADDRESS="4202d9cd" TYPE="pre">Check for NXP SLIX tag
 ```
+
+
+stack while printing to serial (..maybe..):
+
+```
+#0  0x400559e0 in ?? ()
+#1  0x4037da7d in ?? ()
+#2  0x4037e739 in ?? ()
+#3  0x4037d8a7 in ?? ()
+#4  0x40376bf3 in ?? ()
+#5  0x40376a14 in ?? ()
+#6  0x4037c0f2 in ?? ()
+#7  0x4203e2bc in ?? ()
+#8  0x420b36fa in ?? ()
+#9  0x4037d95d in ?? ()
+```
